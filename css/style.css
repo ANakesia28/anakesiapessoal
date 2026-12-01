@@ -1,13 +1,23 @@
 
+/* ========================================
+   CHÁ DE CASA NOVA - ANA KÉSIA & MAYKON
+   IDENTIDADE VISUAL: MARROM E BEGE
+======================================== */
+
+/* CORES DO SITE */
 :root {
-    --blue: #9bbdce;
-    --blue-dark: #587d91;
-    --blue-light: #eaf3f7;
-    --beige: #f7f3ed;
-    --text: #555b60;
-    --white: #ffffff;
+    --brown: #5B4033;
+    --brown-dark: #422D24;
+    --brown-light: #896B56;
+    --caramel: #C4A98F;
+    --beige: #E9DED1;
+    --cream: #FAF7F2;
+    --white: #FFFFFF;
+    --text: #62564E;
+    --border: #E8DDD2;
 }
 
+/* CONFIGURAÇÕES GERAIS */
 * {
     margin: 0;
     padding: 0;
@@ -21,20 +31,29 @@ html {
 body {
     font-family: 'Montserrat', sans-serif;
     color: var(--text);
-    background: var(--white);
+    background: var(--cream);
     line-height: 1.7;
 }
 
+/* ========================================
+   CAPA PRINCIPAL
+======================================== */
+
 .hero {
-    min-height: 620px;
+    min-height: 650px;
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
     padding: 80px 20px;
+
     background:
-        linear-gradient(rgba(239, 246, 249, .78), rgba(239, 246, 249, .85)),
-        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85") center/cover;
+        linear-gradient(
+            rgba(250, 247, 242, 0.70),
+            rgba(250, 247, 242, 0.82)
+        ),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85")
+        center/cover no-repeat;
 }
 
 .hero-content {
@@ -44,59 +63,68 @@ body {
 .eyebrow {
     font-size: 11px;
     letter-spacing: 4px;
-    color: var(--blue-dark);
+    color: var(--brown-light);
     font-weight: 600;
 }
 
 .hero h1 {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(42px, 8vw, 76px);
-    color: #496b7d;
+    color: var(--brown);
     font-weight: 400;
     margin: 20px 0;
     line-height: 1.1;
 }
 
 .hero h1 span {
-    color: #b99d82;
+    color: var(--caramel);
     font-style: italic;
 }
 
 .hero p {
     max-width: 540px;
     margin: 0 auto 25px;
+    font-size: 14px;
 }
 
 .hero-date {
     margin-bottom: 30px;
-    color: var(--blue-dark);
+    color: var(--brown);
     font-weight: 600;
 }
+
+/* ========================================
+   BOTÕES
+======================================== */
 
 .btn {
     display: inline-block;
     border: none;
-    background: var(--blue-dark);
-    color: white;
+    background: var(--brown);
+    color: var(--white);
     padding: 13px 25px;
     border-radius: 30px;
     text-decoration: none;
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
-    transition: .2s;
+    transition: 0.3s;
 }
 
 .btn:hover {
-    background: #426477;
+    background: var(--brown-dark);
     transform: translateY(-2px);
 }
 
 .btn:disabled {
-    opacity: .45;
+    opacity: 0.45;
     cursor: not-allowed;
     transform: none;
 }
+
+/* ========================================
+   SEÇÕES GERAIS
+======================================== */
 
 .section {
     padding: 85px 20px;
@@ -107,12 +135,21 @@ body {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(32px, 5vw, 46px);
     font-weight: 500;
-    color: var(--blue-dark);
+    color: var(--brown);
     margin: 12px 0 20px;
 }
 
+.section-description {
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+/* ========================================
+   CONTAGEM REGRESSIVA
+======================================== */
+
 .countdown-section {
-    background: var(--blue-light);
+    background: var(--beige);
 }
 
 .countdown {
@@ -124,7 +161,8 @@ body {
 }
 
 .countdown div {
-    background: white;
+    background: var(--cream);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 20px;
     min-width: 95px;
@@ -132,126 +170,200 @@ body {
 
 .countdown strong {
     display: block;
-    color: var(--blue-dark);
+    color: var(--brown);
     font-size: 30px;
+    font-weight: 600;
 }
 
 .countdown span {
     font-size: 11px;
+    color: var(--brown-light);
 }
 
-.story p,
-.event-card,
-.section-description {
+/* ========================================
+   NOSSA HISTÓRIA
+======================================== */
+
+.story {
+    background: var(--cream);
+}
+
+.story p {
     max-width: 650px;
     margin: 0 auto;
 }
 
 .heart {
-    color: #b99d82;
+    color: var(--caramel);
     font-size: 38px;
     margin-top: 20px;
 }
 
+/* ========================================
+   INFORMAÇÕES DO EVENTO
+======================================== */
+
 .event {
-    background: var(--beige);
+    background: #F0E7DD;
 }
 
 .event-card {
-    background: white;
+    background: var(--white);
     padding: 30px;
+    max-width: 650px;
     border-radius: 15px;
-    margin-top: 30px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    margin: 30px auto 0;
+    box-shadow: 0 5px 20px rgba(66, 45, 36, 0.06);
 }
 
 .event-card strong {
-    color: var(--blue-dark);
+    color: var(--brown);
 }
 
 .event-card p {
     margin: 5px 0;
 }
 
-.gifts-section {
-    background: #f9fbfc;
-}
+/* ========================================
+   LISTA DE PRESENTES
+======================================== */
 
-.section-description {
-    margin-bottom: 30px;
+.gifts-section {
+    background: var(--cream);
 }
 
 .gift-categories {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 30px auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
+    gap: 18px;
     text-align: left;
+    align-items: start;
 }
 
 .gift-category {
-    background: white;
-    padding: 18px;
-    border: 1px solid #e2ebef;
+    background: var(--white);
+    padding: 22px;
+    border: 1px solid var(--border);
     border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(66, 45, 36, 0.04);
+    transition: 0.3s;
+}
+
+.gift-category:hover {
+    box-shadow: 0 6px 20px rgba(66, 45, 36, 0.08);
 }
 
 .gift-category h3 {
     font-family: 'Cormorant Garamond', serif;
-    color: var(--blue-dark);
-    font-size: 23px;
+    color: var(--brown);
+    font-size: 25px;
     font-weight: 600;
-    border-bottom: 1px solid #e5edf0;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
 }
 
 .gift-option {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 7px 5px;
+    padding: 9px 7px;
     cursor: pointer;
     font-size: 13px;
     border-radius: 6px;
+    transition: background 0.2s;
 }
 
 .gift-option:hover {
-    background: var(--blue-light);
+    background: #F5EEE7;
 }
 
 .gift-option input {
-    accent-color: var(--blue-dark);
-    width: 16px;
-    height: 16px;
+    accent-color: var(--brown);
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    cursor: pointer;
 }
 
 .gift-heart {
-    color: #b99d82;
+    color: var(--caramel);
     margin-left: auto;
+    font-size: 17px;
 }
+
+/* ========================================
+   RESUMO DOS PRESENTES ESCOLHIDOS
+======================================== */
 
 .gift-selection {
     max-width: 650px;
     margin: 35px auto 0;
-    padding: 25px;
-    background: white;
-    border: 1px solid #e2ebef;
-    border-radius: 12px;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(66, 45, 36, 0.04);
+}
+
+.gift-selection h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: var(--brown);
+    margin-bottom: 15px;
+}
+
+.gift-total {
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.gift-total strong {
+    color: var(--brown);
 }
 
 #gift-summary {
     margin: 12px 0 20px;
     font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
+#gift-summary ul {
+    list-style: none;
+    text-align: left;
+    margin: 15px auto;
+    max-width: 400px;
+}
+
+#gift-summary li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text);
+}
+
+.gift-selection .btn {
+    margin-top: 10px;
+}
+
+.gift-help {
+    font-size: 11px;
+    margin-top: 15px;
+    color: var(--brown-light);
+}
+
+/* ========================================
+   PIX
+======================================== */
+
 .pix-section {
-    background: var(--blue-light);
+    background: var(--beige);
 }
 
 .pix-card {
-    background: white;
+    background: var(--white);
     padding: 30px;
     max-width: 400px;
     margin: 30px auto 15px;
@@ -260,10 +372,16 @@ body {
     flex-direction: column;
     gap: 12px;
     align-items: center;
+    box-shadow: 0 5px 20px rgba(66, 45, 36, 0.04);
+}
+
+.pix-card span {
+    color: var(--brown-light);
+    font-size: 13px;
 }
 
 .pix-card strong {
-    color: var(--blue-dark);
+    color: var(--brown);
     font-size: 20px;
     overflow-wrap: anywhere;
 }
@@ -272,80 +390,74 @@ body {
     font-size: 12px;
 }
 
-.rsvp-section form {
-    max-width: 430px;
-    margin: 30px auto 0;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.rsvp-section label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--blue-dark);
-}
-
-.rsvp-section input,
-.rsvp-section select {
-    padding: 13px;
-    border: 1px solid #d8e3e9;
-    border-radius: 8px;
-    font: inherit;
-    background: white;
-    width: 100%;
-    margin-bottom: 10px;
-}
-
-.rsvp-section button {
-    margin-top: 10px;
-}
+/* ========================================
+   VERSÍCULO BÍBLICO
+======================================== */
 
 .verse {
-    background: var(--beige);
+    background: var(--brown);
     text-align: center;
-    padding: 55px 20px;
-    color: var(--blue-dark);
+    padding: 60px 20px;
+    color: var(--cream);
 }
 
 .verse p {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 27px;
+    font-size: 28px;
     font-style: italic;
 }
 
 .verse span {
     font-size: 12px;
+    color: var(--beige);
 }
+
+/* ========================================
+   RODAPÉ
+======================================== */
 
 footer {
     padding: 35px 20px;
     text-align: center;
-    background: #587d91;
-    color: white;
+    background: var(--brown-dark);
+    color: var(--white);
+}
+
+footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
 }
 
 footer small {
     font-size: 11px;
+    color: var(--beige);
 }
 
+/* ========================================
+   RESPONSIVIDADE - CELULAR
+======================================== */
+
 @media (max-width: 650px) {
+
     .hero {
         min-height: 540px;
+        padding: 60px 18px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero p {
+        font-size: 13px;
     }
 
     .section {
         padding: 65px 18px;
     }
 
-    .gift-categories {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .gift-category {
-        padding: 15px;
+    .eyebrow {
+        letter-spacing: 2px;
     }
 
     .countdown {
@@ -361,11 +473,64 @@ footer small {
         font-size: 24px;
     }
 
+    .gift-categories {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .gift-category {
+        padding: 17px;
+    }
+
     .gift-selection {
-        padding: 20px 15px;
+        padding: 22px 15px;
     }
 
     .gift-selection .btn {
         width: 100%;
+    }
+
+    .pix-card {
+        padding: 25px 15px;
+    }
+
+    .verse {
+        padding: 45px 18px;
+    }
+
+    .verse p {
+        font-size: 23px;
+    }
+
+    footer {
+        padding: 30px 15px;
+    }
+}
+
+/* ========================================
+   TELAS MUITO PEQUENAS
+======================================== */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .countdown {
+        gap: 6px;
+    }
+
+    .countdown div {
+        min-width: 68px;
+        padding: 12px 7px;
+    }
+
+    .countdown strong {
+        font-size: 21px;
+    }
+
+    .section h2 {
+        font-size: 32px;
     }
 }

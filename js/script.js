@@ -2,130 +2,112 @@
 const WHATSAPP = "5527988994135";
 const PIX_KEY = "15421078736";
 
-// Data do evento
-const EVENT_DATE = new Date("2027-03-20T19:00:00");
+const EVENT_DATE = new Date(2027, 3, 16, 0, 0, 0);
 
-// Lista de presentes
+// LISTA DE PRESENTES
 const gifts = [
     {
         name: "♡ Cozinha",
         items: [
             "Jogo de panelas",
+            "Frigideira antiaderente",
+            "Panela de pressão",
             "Jogo de pratos",
+            "Jogo de pratos fundos",
             "Jogo de copos",
             "Jogo de talheres",
             "Conjunto de xícaras",
-            "Liquidificador",
-            "Air fryer",
-            "Escorredor de louça"
-        ]
-    },
-    {
-        name: "♡ Quarto",
-        items: [
-            "Jogo de cama casal",
-            "Edredom",
-            "Travesseiros",
-            "Cobertor"
-        ]
-    },
-    {
-        name: "♡ Banheiro",
-        items: [
-            "Jogo de toalhas",
-            "Tapete de banheiro",
-            "Kit de banheiro",
-            "Cesto de roupa"
-        ]
-    },
-    {
-        name: "♡ Sala",
-        items: [
-            "Almofadas",
-            "Tapete para sala",
-            "Cortina",
-            "Quadro decorativo",
-            "Luminária"
-        ]
-    },
-    {
-        name: "♡ Lavanderia",
-        items: [
-            "Varal de chão",
-            "Balde",
-            "Vassoura",
-            "Rodo",
-            "Ferro de passar"
+            "Conjunto de canecas",
+            "Travessas de vidro",
+            "Assadeira",
+            "Potes com tampa",
+            "Tábua de corte",
+            "Conjunto de facas",
+            "Jarra de água",
+            "Garrafa térmica de café ou chá",
+            "Forma de bolo",
+            "Pano de prato"
         ]
     },
     {
         name: "♡ Eletrodomésticos",
         items: [
             "Micro-ondas",
-            "Cafeteira",
             "Sanduicheira",
-            "Ventilador"
+            "Batedeira",
+            "Ventilador",
+            "Ferro de passar roupa",
+            "Panela elétrica",
+            "Processador de alimentos",
+            "Mixer"
+        ]
+    },
+    {
+        name: "♡ Quarto",
+        items: [
+            "Jogo de cama casal",
+            "Segundo jogo de cama casal",
+            "Edredom casal",
+            "Cobertor casal",
+            "Manta para cama",
+            "Travesseiros",
+            "Protetor de colchão casal",
+            "Fronhas",
+            "Lençol com elástico"
+        ]
+    },
+    {
+        name: "♡ Banheiro",
+        items: [
+            "Jogo de toalhas de banho",
+            "Toalhas de rosto",
+            "Tapete de banheiro",
+            "Cesto de roupa suja"
         ]
     },
     {
         name: "♡ Organização",
         items: [
-            "Potes organizadores",
-            "Cabides",
-            "Caixas organizadoras"
-        ]
-    },
-    {
-        name: "♡ Limpeza",
-        items: [
-            "Mop",
-            "Kit de limpeza",
-            "Lixeira"
-        ]
-    },
-    {
-        name: "♡ Decoração",
-        items: [
-            "Vasos decorativos",
-            "Espelho",
-            "Porta-retratos"
-        ]
-    },
-    {
-        name: "♡ Ferramentas",
-        items: [
-            "Kit de ferramentas",
-            "Furadeira"
+            "Kit de potes organizadores",
+            "Potes herméticos",
+            "Organizador de talheres",
+            "Organizador de gavetas",
+            "Caixas organizadoras",
+            "Cesto organizador",
+            "Sapateira",
+            "Porta-condimentos",
+            "Organizador de geladeira"
         ]
     }
 ];
 
-// Presentes escolhidos
-const selectedGifts = [];
+// ELEMENTOS DO HTML
+const selectedGifts = new Set();
 
 const giftContainer = document.getElementById("gift-list");
 const giftCount = document.getElementById("gift-count");
 const giftSummary = document.getElementById("gift-summary");
 const sendGiftsButton = document.getElementById("send-gifts");
 
-// Mostrar presentes na página
+// MOSTRAR A LISTA DE PRESENTES
 function renderGifts() {
-    if (!giftContainer) {
-        console.error("Não foi encontrado o elemento #gift-list no HTML.");
-        return;
-    }
+
+    if (!giftContainer) return;
 
     giftContainer.innerHTML = "";
 
     gifts.forEach(category => {
+
         const categoryElement = document.createElement("div");
         categoryElement.className = "gift-category";
 
         const title = document.createElement("h3");
         title.textContent = category.name;
+
         categoryElement.appendChild(title);
 
         category.items.forEach(gift => {
+
             const label = document.createElement("label");
             label.className = "gift-option";
 
@@ -141,13 +123,11 @@ function renderGifts() {
             heart.textContent = "♡";
 
             checkbox.addEventListener("change", () => {
+
                 if (checkbox.checked) {
-                    selectedGifts.push(gift);
+                    selectedGifts.add(gift);
                 } else {
-                    const index = selectedGifts.indexOf(gift);
-                    if (index !== -1) {
-                        selectedGifts.splice(index, 1);
-                    }
+                    selectedGifts.delete(gift);
                 }
 
                 updateGiftSummary();
@@ -155,102 +135,111 @@ function renderGifts() {
 
             label.append(checkbox, name, heart);
             categoryElement.appendChild(label);
+
         });
 
         giftContainer.appendChild(categoryElement);
+
     });
 
     updateGiftSummary();
 }
 
-// Atualizar resumo
+// ATUALIZAR O RESUMO DAS ESCOLHAS
 function updateGiftSummary() {
+
+    const giftsArray = Array.from(selectedGifts);
+
     if (giftCount) {
-        giftCount.textContent = selectedGifts.length;
+        giftCount.textContent = giftsArray.length;
     }
 
     if (giftSummary) {
-        giftSummary.textContent = selectedGifts.length
-            ? selectedGifts.join(", ")
-            : "Você ainda não escolheu seus presentes.";
+
+        if (giftsArray.length > 0) {
+
+            giftSummary.innerHTML = "";
+
+            const list = document.createElement("ul");
+
+            giftsArray.forEach(gift => {
+
+                const item = document.createElement("li");
+                item.textContent = "♡ " + gift;
+
+                list.appendChild(item);
+
+            });
+
+            giftSummary.appendChild(list);
+
+        } else {
+
+            giftSummary.textContent =
+                "Você ainda não escolheu seus presentes.";
+
+        }
     }
 
     if (sendGiftsButton) {
-        sendGiftsButton.disabled = selectedGifts.length === 0;
+        sendGiftsButton.disabled = giftsArray.length === 0;
     }
 }
 
-// Enviar presentes para WhatsApp
+// ENVIAR A ESCOLHA PELO WHATSAPP
 if (sendGiftsButton) {
+
     sendGiftsButton.addEventListener("click", () => {
-        if (selectedGifts.length === 0) return;
+
+        const giftsArray = Array.from(selectedGifts);
+
+        if (giftsArray.length === 0) return;
 
         const message = `Olá, Ana Késia e Maykon! 💙
 
-Escolhi estes presentes para o chá de casa nova:
+Escolhi estes presentes para o chá de casa nova do dia 16 de abril de 2027:
 
-${selectedGifts.map(gift => "♡ " + gift).join("\n")}
+${giftsArray.map(gift => "♡ " + gift).join("\n")}
 
 Com carinho!`;
 
-        window.open(
-            `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`,
-            "_blank"
-        );
+        const url =
+            `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+        window.open(url, "_blank");
+
     });
 }
 
-// Confirmar presença
-const rsvpForm = document.getElementById("rsvp-form");
-
-if (rsvpForm) {
-    rsvpForm.addEventListener("submit", event => {
-        event.preventDefault();
-
-        const name = document.getElementById("guest-name").value.trim();
-        const guests = document.getElementById("guest-count").value;
-
-        if (!name || !guests) {
-            alert("Preencha todos os campos.");
-            return;
-        }
-
-        const message = `Olá, Ana Késia e Maykon! 💙
-
-Gostaria de confirmar minha presença no chá de casa nova!
-
-Nome: ${name}
-Quantidade: ${guests}
-
-Até lá! ♡`;
-
-        window.open(
-            `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`,
-            "_blank"
-        );
-    });
-}
-
-// Copiar Pix
+// COPIAR CHAVE PIX
 const copyPixButton = document.getElementById("copy-pix");
 
 if (copyPixButton) {
+
     copyPixButton.addEventListener("click", async () => {
+
         try {
+
             await navigator.clipboard.writeText(PIX_KEY);
+
             copyPixButton.textContent = "Pix copiado! ♡";
 
             setTimeout(() => {
                 copyPixButton.textContent = "Copiar chave Pix";
             }, 2500);
+
         } catch (error) {
+
             alert("Copie sua chave Pix: " + PIX_KEY);
+
         }
+
     });
 }
 
-// Contagem regressiva
+// CONTAGEM REGRESSIVA
 function updateCountdown() {
+
     const difference = EVENT_DATE.getTime() - Date.now();
 
     const elements = {
@@ -261,9 +250,11 @@ function updateCountdown() {
     };
 
     if (difference <= 0) {
+
         Object.values(elements).forEach(element => {
             if (element) element.textContent = "00";
         });
+
         return;
     }
 
@@ -275,13 +266,17 @@ function updateCountdown() {
     };
 
     Object.keys(values).forEach(key => {
+
         if (elements[key]) {
-            elements[key].textContent = String(values[key]).padStart(2, "0");
+            elements[key].textContent =
+                String(values[key]).padStart(2, "0");
         }
+
     });
 }
 
-// Iniciar funções
+// INICIAR FUNÇÕES
 renderGifts();
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
